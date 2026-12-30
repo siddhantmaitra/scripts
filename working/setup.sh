@@ -50,7 +50,7 @@ cd ~/.config/device-setup
 # Run ansible playbook
 print_info "Running ansible playbook..."
 ansible-galaxy install -r requirements.yml
-ansible-playbook -v playbook.yml -K --ask-vault-pass --tags mirrors,upgrade,all -e ansible_python_interpreter=/usr/bin/python3
+ansible-playbook -v -K --ask-vault-pass playbook.yml --tags "mirrors,upgrade,all" -e ansible_python_interpreter=/usr/bin/python3
 
 # Return to home directory
 cd ~
