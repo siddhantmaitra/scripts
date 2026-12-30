@@ -56,5 +56,5 @@ ansible-playbook -v playbook.yml -K --ask-vault-pass --tags mirrors,upgrade,all 
 cd ~
 
 # Finishing messages
-print_info "Setup script fine execution..."
+print_info "Setup script finished execution..."
 
