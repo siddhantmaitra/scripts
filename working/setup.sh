@@ -37,20 +37,6 @@ check_and_install() {
 }
 check_and_install ansible chezmoi figlet
 figlet -ct " Archbox Setup Script" 
-echo "Please enter your GitHub username:"
-if [ -t 0 ]; then
-    # Script is being run interactively
-    read -r USERNAME
-else
-    # Script is being run non-interactively
-    read -r USERNAME </dev/tty
-fi
-
-
-
-# Run chezmoi init
-print_info "Running chezmoi init..."
-chezmoi init --apply "$USERNAME"
 
 # Clone the git repository
 print_info "Cloning 'device-setup' repository..."
@@ -58,21 +44,17 @@ if [ -d ~/.config/device-setup ]; then
     rm -rf ~/.config/device-setup
 fi
 
-git clone "https://github.com/$USERNAME/device-setup.git" ~/.config/device-setup
+git clone "https://github.com/siddhantmaitra/device-setup.git" ~/.config/device-setup
 
 cd ~/.config/device-setup
 # Run ansible playbook
 print_info "Running ansible playbook..."
 ansible-galaxy install -r requirements.yml
-ansible-playbook -v playbook.yml --ask-become-pass
-
-# Change the remote URL to SSH based URL
-print_info "Changing the remote URL to SSH based URL..."
-git remote set-url origin "git@github.com:$USERNAME/device-setup.git"
+ansible-playbook -v playbook.yml -K --ask-vault-pass --tags mirrors,upgrade,all -e ansible_python_interpreter=/usr/bin/python3
 
 # Return to home directory
 cd ~
 
 # Finishing messages
-print_info "Setup is complete. Don't forget to set up SSH!"
+print_info "Setup script fine execution..."
 
